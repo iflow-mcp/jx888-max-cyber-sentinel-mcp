@@ -6,13 +6,14 @@ authors = [
     {name = "Zeng Junxiang", email = "jx888jx888@gmail.com"}
 ]
 readme = "README.md"
-license = {text = "MIT"}
+
 requires-python = ">=3.8"
 keywords = ["mcp", "threat-intelligence", "cybersecurity", "osint"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Information Technology",
     "License :: OSI Approved :: MIT License",
+
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
@@ -23,15 +24,7 @@ classifiers = [
     "Topic :: Internet",
 ]
 
-dependencies = [
-    "mcp>=1.0.0",
-    "httpx>=0.25.0",
-    "pydantic>=2.0.0",
-    "pydantic-settings>=2.0.0",
-    "asyncio-throttle>=1.0.0",
-    "pyyaml>=6.0.0",
-    "rich>=13.0.0",
-]
+dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 dev = [
@@ -53,18 +46,14 @@ Issues = "https://github.com/jx888-max/cyber-sentinel-mcp/issues"
 cyber-sentinel = "cyber_sentinel.server:main"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=45,<70", "wheel"]
+build-backend = "setuptools.build_meta"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/cyber_sentinel"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
-[tool.hatch.build.targets.sdist]
-include = [
-    "/src",
-    "/README.md",
-    "/LICENSE",
-]
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
 
 [tool.black]
 line-length = 88
@@ -90,7 +79,7 @@ multi_line_output = 3
 line_length = 88
 
 [tool.mypy]
-python_version = "0.1.0"
+python_version = "3.8"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
