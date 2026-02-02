@@ -1,5 +1,5 @@
 [project]
-name = "cyber-sentinel-mcp"
+name = "iflow-mcp_jx888-max_cyber-sentinel-mcp"
 version = "0.1.0"
 description = "A comprehensive threat intelligence aggregation MCP server"
 authors = [
